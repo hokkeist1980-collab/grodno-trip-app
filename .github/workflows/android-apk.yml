@@ -1,4 +1,4 @@
-﻿name: Build Android APK
+name: Build Android APK
 
 on:
   workflow_dispatch:
@@ -9,18 +9,38 @@ on:
       - "src/**"
       - "assets/**"
       - "app.json"
+      - "eas.json"
       - "package.json"
       - "package-lock.json"
       - "tsconfig.json"
 
+permissions:
+  contents: write
+
 jobs:
   build-apk:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
 
     steps:
       - name: Checkout
         uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Compute next version
+        id: version
+        shell: bash
+        run: |
+          latest=$(git tag -l 'v[0-9]*.[0-9]*.[0-9]*' --sort=-v:refname | head -n 1)
+          if [ -z "$latest" ]; then
+            next="v0.0.1"
+          else
+            IFS='.' read -r major minor patch <<< "${latest#v}"
+            next="v${major}.${minor}.$((patch + 1))"
+          fi
+          echo "version=$next" >> "$GITHUB_OUTPUT"
+          echo "Next version: $next"
 
       - name: Setup Node
         uses: actions/setup-node@v7
@@ -37,19 +57,40 @@ jobs:
       - name: Setup Android SDK
         uses: android-actions/setup-android@v4
 
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
       - name: Install dependencies
         run: npm ci
 
       - name: Expo prebuild (Android)
-        run: npx expo prebuild --platform android --no-install
+        run: npx expo prebuild --platform android --non-interactive --no-install
 
       - name: Build release APK
         working-directory: android
-        run: chmod +x gradlew && ./gradlew assembleRelease
+        run: chmod +x gradlew && ./gradlew assembleRelease --no-daemon
+
+      - name: Rename APK
+        shell: bash
+        run: |
+          src=$(ls android/app/build/outputs/apk/release/*.apk | head -n 1)
+          dest="Grodno-${{ steps.version.outputs.version }}.apk"
+          cp "$src" "$dest"
+          echo "APK_NAME=$dest" >> "$GITHUB_ENV"
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v7
         with:
-          name: grodno-trip-release-apk
-          path: android/app/build/outputs/apk/release/app-release.apk
+          name: Grodno-${{ steps.version.outputs.version }}
+          path: Grodno-${{ steps.version.outputs.version }}.apk
           if-no-files-found: error
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          gh release create "${{ steps.version.outputs.version }}" "$APK_NAME" \
+            --target "${{ github.sha }}" \
+            --title "Grodno ${{ steps.version.outputs.version }}" \
+            --notes "Android APK build ${{ steps.version.outputs.version }}"
