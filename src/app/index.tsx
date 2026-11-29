@@ -30,7 +30,7 @@ export default function HomeScreen() {
   const [spin] = useState(() => new Animated.Value(0));
   const [rotate] = useState(() => spin.interpolate({ inputRange: [0, 1], outputRange: ["0deg", "360deg"] }));
   const [counterRotate] = useState(() => spin.interpolate({ inputRange: [0, 1], outputRange: ["0deg", "-360deg"] }));
-  const nodeSize = 136;
+  const nodeSize = 112;
 
   useEffect(() => {
     const anim = Animated.loop(
@@ -78,7 +78,7 @@ export default function HomeScreen() {
               <Path d={`M ${cx - r * 0.75} ${cy - r * 0.15} Q ${cx} ${cy - r * 0.45} ${cx + r * 0.78} ${cy + r * 0.1}`} stroke="rgba(111,207,151,0.12)" strokeWidth={10} fill="none" strokeLinecap="round" />
               <Path d={`M ${cx - r * 0.6} ${cy + r * 0.35} Q ${cx - r * 0.1} ${cy + r * 0.15} ${cx + r * 0.55} ${cy + r * 0.45}`} stroke="rgba(111,207,151,0.08)" strokeWidth={8} fill="none" strokeLinecap="round" />
               {NODES.map((n) => (
-                <Circle key={n.key} cx={n.x * size} cy={n.y * size} r={36} fill="rgba(216,178,106,0.08)" stroke="rgba(216,178,106,0.25)" strokeWidth={1} />
+                <Circle key={n.key} cx={n.x * size} cy={n.y * size} r={32} fill="rgba(216,178,106,0.08)" stroke="rgba(216,178,106,0.25)" strokeWidth={1} />
               ))}
             </Svg>
 
@@ -117,7 +117,7 @@ const styles = StyleSheet.create({
   wrap: { flex: 1, alignItems: "center", justifyContent: "center", padding: 16 },
   kicker: { color: colors.gold, fontSize: 11, fontWeight: "700", letterSpacing: 1.4, marginBottom: 8 },
   title: { color: colors.text, fontSize: 34, fontWeight: "800", letterSpacing: -0.5 },
-  sub: { color: colors.muted, fontSize: 13, marginTop: 6, marginBottom: 18 },
+  sub: { color: colors.muted, fontSize: 13, marginTop: 6, marginBottom: 14 },
   planetWrap: { position: "relative" },
   node: {
     width: 136,
@@ -130,8 +130,8 @@ const styles = StyleSheet.create({
     borderColor: "rgba(216,178,106,0.45)",
   },
   nodePressed: { transform: [{ scale: 0.96 }], backgroundColor: "rgba(216,178,106,0.18)" },
-  nodeGlyph: { fontSize: 40, lineHeight: 44 },
-  nodeLabel: { color: colors.text, fontSize: 18, fontWeight: "700", marginTop: 4 },
+  nodeGlyph: { fontSize: 34, lineHeight: 38 },
+  nodeLabel: { color: colors.text, fontSize: 14, fontWeight: "700", marginTop: 4, textAlign: "center", paddingHorizontal: 6 },
   footer: { color: colors.muted, fontSize: 12, marginTop: 18 },
 });
 

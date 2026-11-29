@@ -31,6 +31,7 @@ export default function RootLayout() {
         <Stack.Screen name="stay" />
         <Stack.Screen name="food" />
         <Stack.Screen name="budget" />
+        <Stack.Screen name="places" />
       </Stack>
     </>
   );
