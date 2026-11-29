@@ -90,7 +90,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
-          gh release create "${{ steps.version.outputs.version }}" "$APK_NAME" \
-            --target "${{ github.sha }}" \
-            --title "Grodno ${{ steps.version.outputs.version }}" \
-            --notes "Android APK build ${{ steps.version.outputs.version }}"
+          TAG="${{ steps.version.outputs.version }}"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$APK_NAME" --clobber
+          else
+            gh release create "$TAG" "$APK_NAME" \
+              --target "${{ github.sha }}" \
+              --title "Grodno $TAG" \
+              --notes "Android APK build $TAG"
+          fi
