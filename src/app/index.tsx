@@ -6,10 +6,11 @@ import Svg, { Circle, Defs, Ellipse, Path, RadialGradient, Stop } from "react-na
 import { colors } from "../theme";
 
 const NODES = [
-  { key: "route", label: "Маршрут", x: 0.28, y: 0.30, glyph: "🗺" },
-  { key: "stay", label: "Жильё", x: 0.72, y: 0.27, glyph: "🏠" },
-  { key: "food", label: "Еда", x: 0.32, y: 0.66, glyph: "🍽" },
-  { key: "budget", label: "Бюджет", x: 0.70, y: 0.68, glyph: "₽" },
+  { key: "route", label: "???????", x: 0.22, y: 0.24, glyph: "??" },
+  { key: "stay", label: "?????", x: 0.78, y: 0.24, glyph: "??" },
+  { key: "food", label: "???", x: 0.20, y: 0.54, glyph: "??" },
+  { key: "budget", label: "??????", x: 0.80, y: 0.54, glyph: "?" },
+  { key: "places", label: "???? ??????", x: 0.50, y: 0.76, glyph: "??" },
 ] as const;
 
 function stars(seed: number, n: number) {
@@ -120,9 +121,9 @@ const styles = StyleSheet.create({
   sub: { color: colors.muted, fontSize: 13, marginTop: 6, marginBottom: 14 },
   planetWrap: { position: "relative" },
   node: {
-    width: 136,
-    height: 136,
-    borderRadius: 68,
+    width: 112,
+    height: 112,
+    borderRadius: 56,
     alignItems: "center",
     justifyContent: "center",
     backgroundColor: "rgba(22,42,34,0.88)",
